@@ -17,16 +17,16 @@ public class Main
 
         //Creating new drivers
         Driver ogier = new Driver("Sebastien Ogier", "France",
-                new GravelCar("Toyota", "Yaris", 390));
+                new GravelCar("Toyota", "Yaris", 390, 350));
 
         Driver rovanpera = new Driver("Kalle Rovanpera", "Finland",
-                new GravelCar("Toyota", "Yaris", 390));
+                new GravelCar("Toyota", "Yaris", 390, 350));
 
         Driver tanak = new Driver("Ott Tanak", "Estonia",
-                new GravelCar("Hyundai", "i20", 385));
+                new GravelCar("Hyundai", "i20", 385, 355));
 
         Driver neuville = new Driver("Thierry Neuville", "Belgium",
-                new GravelCar("Hyundai", "i20", 385));
+                new GravelCar("Hyundai", "i20", 385, 355));
         
         //Registering drivers
         manager.registerDriver(ogier);
@@ -67,10 +67,10 @@ public class Main
         //Car switch between races
         System.out.println("\n===== SWITCHING CARS FOR ASPHALT RACE =====");
 
-        ogier.setCar(new AsphaltCar("Toyota", "GR Yaris Rally1", 500));
-        rovanpera.setCar(new AsphaltCar("Toyota", "GR Yaris Rally1", 500));
-        tanak.setCar(new AsphaltCar("Hyundai", "i20 N Rally1", 505));
-        neuville.setCar(new AsphaltCar("Hyundai", "i20 N Rally1", 505));
+        ogier.setCar(new AsphaltCar("Toyota", "GR Yaris Rally1", 500, 1250));
+        rovanpera.setCar(new AsphaltCar("Toyota", "GR Yaris Rally1", 500, 1250));
+        tanak.setCar(new AsphaltCar("Hyundai", "i20 N Rally1", 505, 1230));
+        neuville.setCar(new AsphaltCar("Hyundai", "i20 N Rally1", 505, 1230));
 
         System.out.println("\nDrivers and their new cars:");
 
@@ -132,8 +132,8 @@ public class Main
         System.out.println("\n===== CHAMPIONSHIP STATISTICS =====");
         System.out.println("Total Drivers: " + ChampionshipManager.totalDrivers);
         System.out.println("Total Races: " + ChampionshipManager.totalRaces);
-        System.out.println("Average Points per Driver: " + ChampionshipStatistics.averagePointsPerDriver(manager.getDrivers()));
-        System.out.println("Most Successful Country: " + ChampionshipStatistics.mostSuccessfulCountry(manager.getDrivers()));
+        System.out.println("Average Points per Driver: " + ChampionshipStatistics.calculateAveragePointsPerDriver(manager.getDrivers()));
+        System.out.println("Most Successful Country: " + ChampionshipStatistics.findMostSuccessfulCountry(manager.getDrivers()));
         System.out.println("Total Championship Points: " + ChampionshipManager.getTotalChampionshipPoints(manager.getDrivers()));
 
         System.out.println("\n===== RACE RESULTS =====");

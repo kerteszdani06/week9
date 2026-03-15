@@ -11,6 +11,24 @@ import java.util.HashMap;
 public class RallyRaceResult implements RaceResult{
 
     private Map<String, Map<Driver, Integer>> raceResults = new HashMap<>();
+    private String location;
+    private String raceName;
+
+    //Constructor
+    public void rallyRaceResult(String raceName, String location){
+        this.raceName = raceName;
+        this.location = location;
+    }
+
+    //Get the name of the care
+    public String getRaceName(){
+        return raceName;
+    }
+
+    //Get the location of the race
+    public String getLocation(){
+        return location;
+    }
 
     //Records the result
     @Override

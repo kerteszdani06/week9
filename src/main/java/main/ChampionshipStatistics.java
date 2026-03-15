@@ -12,7 +12,7 @@ import java.util.List;
 public class ChampionshipStatistics {
 
     //Average points per driver claculation
-    public static double averagePointsPerDriver(List<Driver> drivers){
+    public static double calculateAveragePointsPerDriver(List<Driver> drivers){
 
         if (drivers.isEmpty()) return 0;
 
@@ -26,7 +26,7 @@ public class ChampionshipStatistics {
     }
 
     //Country with the most points
-    public static String mostSuccessfulCountry(List<Driver> drivers){
+    public static String findMostSuccessfulCountry(List<Driver> drivers){
 
         Map<String, Integer> countryPoints = new HashMap<>();
 
@@ -49,7 +49,7 @@ public class ChampionshipStatistics {
     }
 
     //Returns all the races held
-    public static int totalRacesHeld(){
+    public static int getTotalRacesHeld(){
         return ChampionshipManager.totalRaces;
     }
     
