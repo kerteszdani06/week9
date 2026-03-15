@@ -11,13 +11,15 @@ public class GravelCar extends RallyCar{
      * @param make
      * @param model
      * @param horsepower
+     * @param suspensionTravel
      */
     public GravelCar(String make, String model, int horsepower, double suspensionTravel){
         super(make, model, horsepower);
         this.suspensionTravel = suspensionTravel;
         
     }
-
+    
+    //Get the suspensiontravel value
     public double getSuspensionTravel(){
         return suspensionTravel;
     }

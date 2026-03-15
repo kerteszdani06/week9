@@ -147,16 +147,17 @@ public class Main
 
             Map<Driver, Integer> results = allResults.get(raceName);
 
-            int racePosition = 1;
+            final int[] raceposition = {1};
 
-            for (Driver driver : results.keySet()) {
-
-                System.out.println("  Position " + racePosition + ": "
-                    + driver.getName()
-                    + " - " + results.get(driver) + " points");
-
-                racePosition++;
-            }
+            results.entrySet()
+                .stream()
+                .sorted((a, b) -> b.getValue().compareTo(a.getValue()))
+                .forEach(entry -> {
+                    System.out.println("  Position " + raceposition[0] + ": "
+                        + entry.getKey().getName()
+                        + " - " + entry.getValue() + " points");
+                    raceposition[0]++;
+                });
 
             System.out.println();
         }
